@@ -1,0 +1,18 @@
+services:
+  vereinsverwaltung:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vereinsverwaltung-mvp:local
+    container_name: vereinsverwaltung-mvp
+    ports:
+      - "18080:8080"
+    environment:
+      PORT: "8080"
+      DATA_DIR: /data
+    volumes:
+      - vereinsverwaltung_data:/data
+    restart: unless-stopped
+
+volumes:
+  vereinsverwaltung_data:

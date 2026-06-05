@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vereinsverwaltung MVP</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Hauptnavigation">
+        <div class="brand">
+          <div class="brand-mark">VV</div>
+          <div>
+            <strong>Vereinsverwaltung</strong>
+            <span>Sportverein MVP</span>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="#dashboard" class="nav-link active" data-view="dashboard">Dashboard</a>
+          <a href="#members" class="nav-link" data-view="members">Mitglieder</a>
+          <a href="#calendar" class="nav-link" data-view="calendar">Kalender</a>
+        </nav>
+        <div class="sidebar-foot">
+          <span class="status-dot"></span>
+          <span>Lokaler Docker MVP</span>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Stammdaten und Sparten</p>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+          <button class="primary-action" id="refreshButton" type="button">Aktualisieren</button>
+        </header>
+
+        <section id="dashboardView" class="view active-view" aria-label="Dashboard">
+          <div class="metric-grid">
+            <article class="metric">
+              <span>Mitglieder</span>
+              <strong id="membersTotal">0</strong>
+            </article>
+            <article class="metric">
+              <span>Aktiv</span>
+              <strong id="membersActive">0</strong>
+            </article>
+            <article class="metric">
+              <span>Passiv</span>
+              <strong id="membersPassive">0</strong>
+            </article>
+            <article class="metric">
+              <span>Ausgetreten</span>
+              <strong id="membersLeft">0</strong>
+            </article>
+          </div>
+
+          <div class="two-column">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Sparten</h2>
+              </div>
+              <div id="sectionSummary" class="section-stack"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Naechste Termine</h2>
+              </div>
+              <div id="upcomingEvents" class="event-stack"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="membersView" class="view" aria-label="Mitgliederverwaltung">
+          <div class="toolbar">
+            <label class="search-field">
+              <span>Suche</span>
+              <input id="memberSearch" type="search" placeholder="Name, Nummer oder E-Mail">
+            </label>
+            <label>
+              <span>Sparte</span>
+              <select id="sectionFilter"></select>
+            </label>
+            <label>
+              <span>Status</span>
+              <select id="statusFilter">
+                <option value="">Alle</option>
+                <option value="active">Aktiv</option>
+                <option value="passive">Passiv</option>
+                <option value="left">Ausgetreten</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="split">
+            <section class="panel table-panel">
+              <div class="panel-head">
+                <h2>Mitgliederliste</h2>
+                <span id="memberCount" class="muted">0 Eintraege</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Mitglied</th>
+                      <th>Status</th>
+                      <th>Sparten</th>
+                      <th>Kontakt</th>
+                    </tr>
+                  </thead>
+                  <tbody id="memberRows"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <aside class="panel detail-panel" id="memberDetail">
+              <div class="empty-state">
+                <strong>Mitglied auswaehlen</strong>
+                <span>Details, Sparten und Bearbeitung erscheinen hier.</span>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="calendarView" class="view" aria-label="Kalender">
+          <div class="toolbar">
+            <label>
+              <span>Sparte</span>
+              <select id="eventSectionFilter"></select>
+            </label>
+          </div>
+          <div class="split calendar-layout">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Termine</h2>
+                <span id="eventCount" class="muted">0 Termine</span>
+              </div>
+              <div id="eventList" class="event-stack"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Termin anlegen</h2>
+              </div>
+              <form id="eventForm" class="form-grid">
+                <label>
+                  <span>Titel</span>
+                  <input name="title" required placeholder="Training, Sitzung, Wettkampf">
+                </label>
+                <label>
+                  <span>Sparte</span>
+                  <select name="section_slug" id="eventSectionInput"></select>
+                </label>
+                <label>
+                  <span>Beginn</span>
+                  <input name="starts_at" type="datetime-local" required>
+                </label>
+                <label>
+                  <span>Ende</span>
+                  <input name="ends_at" type="datetime-local" required>
+                </label>
+                <label>
+                  <span>Ort</span>
+                  <input name="location" required placeholder="Sporthalle">
+                </label>
+                <label>
+                  <span>Beschreibung</span>
+                  <textarea name="description" rows="4" placeholder="Optionale Notiz"></textarea>
+                </label>
+                <button class="primary-action full" type="submit">Termin speichern</button>
+              </form>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
