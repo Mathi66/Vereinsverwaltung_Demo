@@ -4,6 +4,17 @@ Single-container MVP for a sport club administration platform.
 
 The app is expected at `app/server.py`, runs on port `8080`, and stores persistent data in `/data` inside the container.
 
+## Features
+
+- Member master data with section assignments
+- Sections for Tennis, Schwimmen, and Leichtathletik
+- Calendar and event management
+- Event updates and deletions automatically create newsletter news
+- Newsletter page and management for club news
+- Newsletter create, delete, and round-mail logging for all members or selected sections
+- Newsletter sending asks for confirmation and colors the send button by selected section
+- Seed data with 50 pseudo members, section memberships, events, and 10 newsletter entries
+
 ## Start
 
 ```sh

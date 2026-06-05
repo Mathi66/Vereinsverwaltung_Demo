@@ -20,6 +20,7 @@
           <a href="#dashboard" class="nav-link active" data-view="dashboard">Dashboard</a>
           <a href="#members" class="nav-link" data-view="members">Mitglieder</a>
           <a href="#calendar" class="nav-link" data-view="calendar">Kalender</a>
+          <a href="#newsletter" class="nav-link" data-view="newsletter">Newsletter</a>
         </nav>
         <div class="sidebar-foot">
           <span class="status-dot"></span>
@@ -55,6 +56,10 @@
               <strong id="membersLeft">0</strong>
             </article>
           </div>
+          <section class="panel latest-newsletter-panel">
+            <span>Aktuellster Newsletter</span>
+            <strong id="latestNewsletterTitle">Noch kein Newsletter</strong>
+          </section>
 
           <div class="two-column">
             <section class="panel">
@@ -70,6 +75,13 @@
               <div id="upcomingEvents" class="event-stack"></div>
             </section>
           </div>
+          <section class="panel dashboard-news">
+            <div class="panel-head">
+              <h2>Aktuelle Vereinsnews</h2>
+              <span id="dashboardNewsCount" class="muted">0 Eintraege</span>
+            </div>
+            <div id="latestNews" class="news-grid compact-news"></div>
+          </section>
         </section>
 
         <section id="membersView" class="view" aria-label="Mitgliederverwaltung">
@@ -140,7 +152,7 @@
             </section>
             <section class="panel">
               <div class="panel-head">
-                <h2>Termin anlegen</h2>
+                <h2 id="eventFormTitle">Termin anlegen</h2>
               </div>
               <form id="eventForm" class="form-grid">
                 <label>
@@ -168,7 +180,53 @@
                   <textarea name="description" rows="4" placeholder="Optionale Notiz"></textarea>
                 </label>
                 <button class="primary-action full" type="submit">Termin speichern</button>
+                <button class="secondary-action full hidden" id="eventCancelButton" type="button">Bearbeitung abbrechen</button>
               </form>
+            </section>
+          </div>
+        </section>
+
+        <section id="newsletterView" class="view" aria-label="Newsletter">
+          <section class="newsletter-hero">
+            <div>
+              <p class="eyebrow">Vereinsleben</p>
+              <h2>Newsletter Verwaltung</h2>
+              <p>Neuigkeiten erstellen, loeschen und als Rundmail an alle Mitglieder oder einzelne Sparten senden.</p>
+            </div>
+            <strong id="newsletterCount">0 News</strong>
+          </section>
+          <div class="split newsletter-management">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Newsletter erstellen</h2>
+              </div>
+              <form id="newsletterForm" class="form-grid">
+                <label>
+                  <span>Ueberschrift</span>
+                  <input name="title" required placeholder="Neue Meldung aus dem Verein">
+                </label>
+                <label>
+                  <span>Kategorie</span>
+                  <select name="category">
+                    <option value="Verein">Verein</option>
+                    <option value="Tennis">Tennis</option>
+                    <option value="Schwimmen">Schwimmen</option>
+                    <option value="Leichtathletik">Leichtathletik</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Inhalt</span>
+                  <textarea name="body" rows="7" required placeholder="Nachricht fuer Mitglieder"></textarea>
+                </label>
+                <button class="primary-action full" type="submit">Newsletter speichern</button>
+              </form>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Eintraege</h2>
+                <span class="muted">Versandziel, Rundmail und Loeschen</span>
+              </div>
+              <div id="newsletterList" class="news-grid admin-news"></div>
             </section>
           </div>
         </section>
